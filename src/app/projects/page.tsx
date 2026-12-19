@@ -1,32 +1,26 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
 import ProjectGrid from "@/components/projects/ProjectGrid";
-import AboutCTA from "@/components/about/AboutCTA";
+import ContactCTA from "@/components/contact/ContactCTA";
 import { allProjects } from "@/lib/data/projects";
 
 export const metadata: Metadata = {
-  title: "Projects — Iqra Manaqibal Atqiya",
-  description: "Every product I've built, from live deployments to in-progress case studies.",
+  title: "Projects",
+  description: "Explore Iqra Manaqibal Atqiya’s software projects, including business dashboards, educational platforms, and an interactive crime risk map.",
 };
 
 export default function ProjectsPage() {
+  const live = allProjects.filter(p => p.status === "live").length;
   return (
     <>
-      <section className="py-24">
-        <Container className="flex flex-col gap-12">
-          <div className="flex flex-col gap-3">
-            <p className="font-body text-sm font-medium uppercase tracking-widest text-accent">
-              All Projects
-            </p>
-            <h1 className="font-display text-3xl italic text-foreground sm:text-4xl">
-              Everything I&apos;ve shipped and built
-            </h1>
-          </div>
-
-          <ProjectGrid projects={allProjects} />
-        </Container>
-      </section>
-      <AboutCTA />
+      <Container className="py-10 lg:py-16">
+        <div className="mb-7 flex flex-wrap items-baseline justify-between gap-4">
+          <h1 className="scroll-title">Projects</h1>
+          <p className="meta mt-4">{allProjects.length} projects · {live} live</p>
+        </div>
+        <ProjectGrid />
+      </Container>
+      <ContactCTA />
     </>
   );
 }

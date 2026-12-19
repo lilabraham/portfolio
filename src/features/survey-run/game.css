@@ -1,0 +1,38 @@
+.flat-board {
+  width: 66.6667%; aspect-ratio: 1; margin: auto; padding: 2%;
+  display: grid; grid-template-columns: repeat(5,1fr); grid-template-rows: repeat(5,1fr); gap: 2px;
+}
+.flat-board > div {
+  display: grid; place-items: center; position: relative; background: var(--color-surface);
+  font: bold clamp(.76rem,2vw,1.25rem) monospace;
+}
+.flat-board [data-cell="X"] { background: var(--color-pine); color: white; }
+.flat-board [data-cell="D"] { outline: 2px solid var(--color-pine); outline-offset: -3px; }
+.flat-board i { position: absolute; inset: 1px; border: 3px solid var(--color-accent); }
+.flat-board i::before { content: ""; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--color-accent); top: -2px; right: -2px; }
+.survey { display: grid; gap: 12px; margin-top: 12px; font-size: .875rem; }
+.survey > div:not(.pad) button { min-width: 44px; min-height: 44px; text-decoration: underline; text-underline-offset: 4px; }
+.pad { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 4px; width: min(100%, 260px); }
+.pad .action { padding: 0; background: var(--color-surface); }
+.pad .action:enabled:active { background: var(--color-pine); color: var(--color-surface); }
+.survey [role="status"] { border-left: 3px solid var(--color-pine); padding-left: .75rem; }
+.survey[data-won="true"] [role="status"] { border-color: var(--color-accent); }
+.survey[data-won="true"] strong { color: var(--color-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .flat-board i { animation: arrive 140ms var(--ease-settle); }
+  .survey .progress { display: block; animation: collect var(--motion-panel) var(--ease-settle); }
+}
+@keyframes arrive { from { scale: .86; } }
+@keyframes collect { from { translate: 0 3px; opacity: .7; } }
+.pad .action:first-child { grid-column: 2; }
+.pad .action:nth-child(2) { grid-area: 2 / 2; }
+.pad .action:nth-child(3) { grid-area: 2 / 1; }
+.pad .action:last-child { grid-area: 2 / 3; }
+@media (min-width: 640px) {
+  .survey { grid-template-columns: 1fr 1fr; align-items: center; }
+  .pad { grid-area: 1 / 2 / 3; justify-self: end; }
+}
+@media (max-width: 639px) {
+  .playing .plate { aspect-ratio: 1; }
+  .flat-board { width: 100%; }
+}

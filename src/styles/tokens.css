@@ -1,26 +1,25 @@
 :root {
-  --color-background: #000000;
-  --color-foreground: #fafafa;
-  --color-muted: #a3a3a3;
-  --color-accent: #a855f7;
-  --color-border: #262626;
-  --color-success: #34d399;
-  --color-warning: #fbbf24;
-  --color-info: #38bdf8;
-  --color-special: #f472b6;
+  --motion-press: 130ms;
+  --motion-panel: 180ms;
+  --motion-layer: 280ms;
+  --ease-settle: cubic-bezier(.2,.7,.25,1);
 }
 
+@theme {
+  --color-background: #f4f0e6;
+  --color-stage: #e8ebdd;
+  --color-surface: #fbf9f2;
+  --color-foreground: #182822;
+  --color-muted: #44564b;
+  --color-border: #c5cbbe;
+  --color-border-strong: #65766b;
+  --color-accent: #a43722;
+  --color-pine: #245341;
+  --color-success: #245341;
+  --color-info: #a43722;
+  --color-warning: #72451c;
+}
 @theme inline {
-  --color-background: var(--color-background);
-  --color-foreground: var(--color-foreground);
-  --color-muted: var(--color-muted);
-  --color-accent: var(--color-accent);
-  --color-border: var(--color-border);
-  --color-success: var(--color-success);
-  --color-warning: var(--color-warning);
-  --color-info: var(--color-info);
-  --color-special: var(--color-special);
-
-  --font-display: var(--font-playfair);
-  --font-body: var(--font-jakarta);
+  --font-sans: var(--font-jakarta), Arial, sans-serif;
+  --font-display: var(--font-instrument), Georgia, serif;
 }

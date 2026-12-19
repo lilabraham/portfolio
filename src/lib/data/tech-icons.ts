@@ -6,7 +6,7 @@ import {
   SiGit, SiGithub, SiFigma, SiDiagramsdotnet,
 } from "react-icons/si";
 import { FaDatabase } from "react-icons/fa";
-import type { TechCategory } from "@/lib/types";
+
 
 export const TECH_ICON_MAP: Record<string, IconType[]> = {
   "Next.js": [SiNextdotjs],
@@ -22,11 +22,4 @@ export const TECH_ICON_MAP: Record<string, IconType[]> = {
   "Figma": [SiFigma],
   "Draw.io": [SiDiagramsdotnet],
   "SQLyog": [FaDatabase],
-};
-
-export const CATEGORY_COLOR: Record<TechCategory, string> = {
-  Frontend: "var(--color-info)",
-  Backend: "var(--color-success)",
-  Data: "var(--color-warning)",
-  Tools: "var(--color-special)",
 };

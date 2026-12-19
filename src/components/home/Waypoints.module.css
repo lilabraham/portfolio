@@ -1,0 +1,63 @@
+.waypoints {
+  position: absolute;
+  inset: 0;
+  container-type: inline-size;
+  pointer-events: none;
+}
+
+/* Flag centers in the shared 3:2 poster and orthographic view. */
+.waypoints a:first-child { left: 19%; top: 42%; }
+.waypoints a:nth-child(2) { left: 37.2%; top: 21%; }
+/* Keep the label east of the tower while the stem stays on the flag. */
+.waypoints a:nth-child(3) { left: 68.1%; top: 39%; --stem: 28%; }
+
+.waypoints a {
+  position: absolute;
+  transform: translate(calc(-1 * var(--stem, 50%)), -100%);
+  margin-top: 10px;
+  padding-bottom: calc(10px + max(12px, 4cqw));
+  min-height: 44px;
+  color: var(--color-pine);
+  font-size: .875rem;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: auto;
+}
+
+.waypoints a::before {
+  content: "";
+  position: absolute;
+  left: var(--stem, 50%);
+  bottom: calc(10px + 2cqw);
+  top: 10px;
+  border-left: 1px solid var(--color-foreground);
+  z-index: -1;
+}
+
+.waypoints a > span {
+  display: block;
+  padding: 4px 8px;
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  box-shadow: 0 2px 0 #18282230;
+  transition: translate var(--motion-press) var(--ease-settle);
+}
+
+.waypoints a:is(:hover, :focus-visible) > span {
+  translate: 0 -3px;
+  color: var(--color-surface);
+  background: var(--color-pine);
+}
+
+@container (max-width: 460px) {
+  .waypoints a > span { padding: 2px 5px; }
+  .waypoints a:nth-child(3) { --stem: 23%; }
+  /* Keep the A label above the transparent edge of B's tap target. */
+  .waypoints a:first-child { z-index: 1; }
+}
+
+@container (max-width: 310px) {
+  /* Leave room for the north arrow on the smallest plates. */
+  .waypoints a > span > span { display: none; }
+}

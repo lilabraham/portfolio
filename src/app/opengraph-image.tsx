@@ -1,3 +1,4 @@
+import { profile } from "@/lib/data/profile";
 import { ImageResponse } from "next/og";
 
 export const runtime = "edge";
@@ -16,18 +17,18 @@ export default async function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#000000",
-          color: "#fafafa",
+          background: "#F4F0E6",
+          color: "#182822",
         }}
       >
-        <div style={{ fontSize: 28, color: "#a855f7", letterSpacing: 2, textTransform: "uppercase" }}>
+        <div style={{ fontSize: 28, color: "#A43722" }}>
           Software Engineer
         </div>
-        <div style={{ fontSize: 72, fontStyle: "italic", marginTop: 20, lineHeight: 1.1 }}>
+        <div style={{ fontSize: 72, fontWeight: 700, marginTop: 20, lineHeight: 1.1 }}>
           Iqra Manaqibal Atqiya
         </div>
-        <div style={{ fontSize: 28, color: "#a3a3a3", marginTop: 24, maxWidth: 900 }}>
-          I build software people actually use — not just deploy and forget.
+        <div style={{ fontSize: 28, color: "#44564B", marginTop: 24, maxWidth: 900 }}>
+          {profile.tagline}
         </div>
       </div>
     ),

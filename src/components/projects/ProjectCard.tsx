@@ -1,98 +1,39 @@
-// src/components/projects/ProjectCard.tsx
-"use client";
-
 import Image from "next/image";
-import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
-import type { MouseEvent } from "react";
-import Button from "@/components/ui/Button";
-import ProjectStatusBadge from "./ProjectStatusBadge";
 import type { Project } from "@/lib/types";
+import ProjectStatusBadge from "./ProjectStatusBadge";
 
-interface ProjectCardProps {
-  project: Project;
-  priority?: boolean;
-}
+type Props = { project: Project; index?: number };
 
-export default function ProjectCard({ project, priority = false }: ProjectCardProps) {
-  const { title, description, status, image, techStack, liveUrl, repoUrl } = project;
-  const primaryLabel = status === "live" ? "Live Demo" : null;
-
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const scale = useSpring(1, { stiffness: 300, damping: 25 });
-  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), { stiffness: 300, damping: 25 });
-  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), { stiffness: 300, damping: 25 });
-
-  const handleMouseMove = (e: MouseEvent<HTMLElement>) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    mouseX.set((e.clientX - rect.left) / rect.width - 0.5);
-    mouseY.set((e.clientY - rect.top) / rect.height - 0.5);
-    scale.set(1.02);
-  };
-
-  const handleMouseLeave = () => {
-    mouseX.set(0);
-    mouseY.set(0);
-    scale.set(1);
-  };
-
+export default function ProjectCard({ project, index }: Props) {
+  const featured = index !== undefined;
+  const Heading = featured ? "h3" : "h2";
+  const { title, image, slug, status, liveUrl, repoUrl } = project;
+  const media = image && (
+    <div className="evidence">
+      <Image fill src={image} alt={title + " screenshot"} className="object-contain"
+        sizes={featured ? "(min-width:1024px) 56vw, 100vw" : "(min-width:1024px) 42vw, 100vw"}
+        style={{ objectPosition: project.imagePosition }} />
+    </div>
+  );
+  const heading = (
+    <div className="grid gap-2">
+      <Heading className={featured ? "text-[clamp(2.25rem,4vw,3.6rem)]" : "text-[clamp(2.25rem,3vw,3rem)]"}>{title}</Heading>
+      <ProjectStatusBadge status={status} />
+    </div>
+  );
   return (
-    <motion.article
-      onMouseMove={handleMouseMove}
-      onMouseLeave={handleMouseLeave}
-      style={{ rotateX, rotateY, scale, transformPerspective: 500 }}
-      className="group/card flex flex-col overflow-hidden rounded-2xl border border-border"
-    >
-      {image ? (
-        <div className="relative aspect-video w-full overflow-hidden bg-border/30">
-          <Image
-            src={image}
-            alt={`${title} screenshot`}
-            fill
-            priority={priority}
-            placeholder="blur"
-            blurDataURL="data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjMjYyNjI2Ii8+PC9zdmc+"
-            style={{ objectPosition: project.imagePosition ?? "center" }}
-            className="object-cover transition-transform duration-300 group-hover/card:scale-105"
-            sizes="(min-width: 768px) 33vw, 100vw"
-          />
+    <article id={slug} className={featured ? "feature" : "archive"}>
+      {!featured && heading}
+      {media}
+      <div className="grid content-start gap-3">
+        {featured && heading}
+        <p className="max-w-[64ch]">{project.description}</p>
+        <p className="text-sm text-muted">{project.techStack.join(" · ")}</p>
+        <div className="flex flex-wrap gap-x-6 border-t border-border pt-1 text-sm font-semibold">
+          {status === "live" && liveUrl && <a className="out" href={liveUrl} target="_blank" rel="noopener noreferrer">Live demo</a>}
+          {repoUrl && <a className="out" href={repoUrl} target="_blank" rel="noopener noreferrer">Source code</a>}
         </div>
-      ) : null}
-
-      <div className="flex flex-1 flex-col gap-4 p-6">
-        <div className="flex items-start justify-between gap-3">
-          <h3 className="font-display text-xl italic text-foreground">{title}</h3>
-          <ProjectStatusBadge status={status} />
-        </div>
-
-        <p className="font-body text-sm leading-relaxed text-muted">{description}</p>
-
-        <ul className="flex flex-wrap gap-2">
-          {techStack.map((tech) => (
-            <li
-              key={tech}
-              className="rounded-full border border-border px-3 py-1 font-body text-xs text-muted"
-            >
-              {tech}
-            </li>
-          ))}
-        </ul>
-
-        {status !== "internal" ? (
-          <div className="mt-auto flex flex-wrap gap-3 pt-2">
-            {primaryLabel && liveUrl ? (
-              <Button href={liveUrl} external variant="primary" size="sm">
-                {primaryLabel}
-              </Button>
-            ) : null}
-            {repoUrl ? (
-              <Button href={repoUrl} external variant="secondary" size="sm">
-                View Code
-              </Button>
-            ) : null}
-          </div>
-        ) : null}
       </div>
-    </motion.article>
+    </article>
   );
 }

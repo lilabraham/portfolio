@@ -1,21 +1,17 @@
 import type { Metadata } from "next";
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Instrument_Serif, Plus_Jakarta_Sans } from "next/font/google";
 
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
-import PageTransition from "@/components/layout/PageTransition";
-import ScrollProgress from "@/components/layout/ScrollProgress";
-import { CommandPaletteProvider } from "@/context/CommandPaletteContext";
-import { ToastProvider } from "@/context/ToastContext";
-import DynamicTabTitle from "@/components/layout/DynamicTabTitle";
-import ScrollToTopButton from "@/components/ui/ScrollToTopButton";
+import CommandPalette from "@/components/navigation/CommandPalette";
+import { allProjects } from "@/lib/data/projects";
+import Navbar from "@/components/navigation/Navbar";
+import Footer from "@/components/footer/Footer";
+import Providers from "@/context/Providers";
 import "./globals.css";
 
-import { CommandPalette, KonamiEasterEgg, PixelPet, CustomCursor } from "@/components/layout/DynamicUI";
-
-const playfair = Playfair_Display({
+const display = Instrument_Serif({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-instrument",
   display: "swap",
 });
 
@@ -25,6 +21,7 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
+const description = "Explore Iqra Manaqibal Atqiya’s work in full-stack development and data analysis, from business applications to interactive maps.";
 const SITE_URL = "https://liliqra.my.id";
 
 export const metadata: Metadata = {
@@ -33,12 +30,10 @@ export const metadata: Metadata = {
     default: "Iqra Manaqibal Atqiya — Software Engineer",
     template: "%s — Iqra Manaqibal Atqiya",
   },
-  description:
-    "I build software people actually use — not just deploy and forget.",
+  description,
   openGraph: {
     title: "Iqra Manaqibal Atqiya — Software Engineer",
-    description:
-      "I build software people actually use — not just deploy and forget.",
+    description,
     url: SITE_URL,
     siteName: "Iqra Manaqibal Atqiya",
     locale: "en_US",
@@ -47,8 +42,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Iqra Manaqibal Atqiya — Software Engineer",
-    description:
-      "I build software people actually use — not just deploy and forget.",
+    description,
   },
   robots: {
     index: true,
@@ -60,26 +54,17 @@ export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${playfair.variable} ${jakarta.variable} h-full`} suppressHydrationWarning>
-      <head>
-      </head>
-      <body className="flex min-h-full flex-col bg-background text-foreground antialiased">
-          <ScrollProgress />
-          <ToastProvider>
-            <CommandPaletteProvider>
-              <PageTransition>
-                <Navbar />
-                <main className="flex-1">{children}</main>
-                <Footer />
-                <ScrollToTopButton />
-                <CustomCursor />
-                <CommandPalette />
-              </PageTransition>
-            </CommandPaletteProvider>
-            <PixelPet />
-          </ToastProvider>
-          <KonamiEasterEgg />
-          <DynamicTabTitle />
+    <html lang="en" className={display.variable + " " + jakarta.variable}>
+      <body id="top">
+        <a href="#content" className="skip">Skip to content</a>
+        <Providers>
+          <Navbar />
+          <main id="content">{children}</main>
+          <Footer />
+          <CommandPalette projects={allProjects.map(({ slug, title, techStack }) => ({
+            label: title, href: "/projects#" + slug, keywords: techStack.join(" "),
+          }))} />
+        </Providers>
       </body>
     </html>
   );
