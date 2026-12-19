@@ -6,7 +6,7 @@ export const projects: Project[] = [
     slug: "cerita",
     title: "CERITA",
     description:
-      "An HIV/AIDS education platform for Indonesian youth, built as a research instrument for Poltekkes Kemenkes Semarang. Features an interactive quiz engine, full dark mode, and a Neo-Brutalism design system built from scratch.",
+      "CERITA is a research tool for HIV/AIDS education among young people in Indonesia. I built it for Poltekkes Kemenkes Semarang with interactive quizzes, sitewide dark mode, and a custom neobrutalist design system.",
     status: "live",
     featured: true,
     weight: 1,
@@ -19,8 +19,8 @@ export const projects: Project[] = [
     slug: "abhati-logistics",
     title: "Abhati Logistics",
     description:
-      "An enterprise desktop dashboard for shipment management, built during my IT Programmer internship at Abhati Group. Focused on a Linear-inspired design token system (AppColors, AppSpacing, AppTypography) for long-term visual consistency.",
-    status: "in-dev",
+      "For a test project assigned by my mentor at Abhati Group, I built a desktop dashboard in Flutter to manage shipments. I used shared design tokens for colors, spacing, and typography to keep the interface consistent.",
+    status: "completed",
     featured: true,
     weight: 2,
     repoUrl: "https://github.com/lilabraham/abhati-logistics-desktop",
@@ -31,8 +31,8 @@ export const projects: Project[] = [
     slug: "abhati-inventory",
     title: "Abhati Inventory",
     description:
-      "A laptop asset management system for Abhati Group, built during my IT Programmer internship there with full RBAC, audit trails, and a strict controller architecture following enterprise security standards.",
-    status: "in-dev",
+      "I built this laptop inventory system as a test project assigned by my mentor at Abhati Group. I implemented role-based access control and an audit trail to track changes to laptop records.",
+    status: "completed",
     featured: true,
     weight: 3,
     repoUrl: "https://github.com/lilabraham/abhati-inventory-system",
@@ -43,7 +43,7 @@ export const projects: Project[] = [
     slug: "eternawed",
     title: "EternaWed",
     description:
-      "An interactive digital wedding invitation platform with smooth motion animations and full cross-device compatibility.",
+      "EternaWed lets couples share interactive wedding invitations with smooth animations across devices.",
     status: "live",
     featured: false,
     weight: 4,
@@ -56,7 +56,7 @@ export const projects: Project[] = [
     slug: "si-umkm",
     title: "Si-UMKM",
     description:
-      "A server-rendered data management dashboard for small and medium businesses, built with a fully type-safe approach to reduce runtime bugs on complex operational data.",
+      "Si-UMKM helps small and medium-sized businesses manage operational data. I built the server-rendered dashboard with strict typing throughout to help prevent runtime errors when processing complex records.",
     status: "live",
     featured: false,
     weight: 5,
@@ -70,7 +70,7 @@ export const projects: Project[] = [
     slug: "pharmafusion",
     title: "PharmaFusion",
     description:
-      "An AI-integrated pharmaceutical data management system built during a 900-hour AI Developer Internship (MSIB Batch 7 capstone). Covered cross-functional workflow mapping and progress reporting alongside development.",
+      "I built PharmaFusion as the capstone project for my 900-hour AI Developer internship (MSIB Batch 7). The system uses AI to help manage pharmaceutical data. I also mapped workflows across teams and reported on project progress.",
     status: "repo-only",
     featured: false,
     weight: 8,
@@ -81,7 +81,7 @@ export const projects: Project[] = [
     slug: "purbalingga-idw",
     title: "Peta Kerawanan Kriminalitas Purbalingga",
     description:
-      "A crime-risk mapping study for Purbalingga Regency (2024), using Inverse Distance Weighting (IDW) interpolation over 34 curated incidents across 28 villages. Includes interactive layer controls for risk surface, hotspots, village boundaries, and per-village tooltips.",
+      "I mapped crime risk in Purbalingga Regency for 2024 using inverse distance weighting (IDW). The study drew on 34 selected incidents across 28 villages. Readers can toggle layers for estimated risk, hotspots, and village boundaries. Tooltips show details for each village.",
     status: "live",
     featured: false,
     weight: 6,
@@ -94,7 +94,7 @@ export const projects: Project[] = [
     slug: "travel-agent-php",
     title: "Travel Agent Booking System",
     description:
-      "A web-based travel ticket booking system built with native PHP using OOP principles and a simplified MVC pattern. Handles schedule search, ticket booking, and financial reporting workflows.",
+      "This web application lets users search schedules, book tickets, and generate financial reports. I built it in native PHP using object-oriented programming and a simplified model–view–controller (MVC) pattern.",
     status: "repo-only",
     featured: false,
     weight: 9,
@@ -105,7 +105,7 @@ export const projects: Project[] = [
     slug: "eduhealth",
     title: "EduHealth",
     description:
-      "An HIV/AIDS education platform built for a client, reimagining the same theme with entirely new content and design direction from an earlier iteration of the concept.",
+      "EduHealth is an HIV/AIDS education platform I developed for a client. It builds on an earlier concept with entirely new content and a redesigned interface.",
     status: "live",
     featured: false,
     weight: 7,

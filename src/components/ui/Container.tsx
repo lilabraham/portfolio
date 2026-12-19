@@ -10,5 +10,5 @@ interface ContainerProps {
 
 export default function Container({ children, className, as = "div" }: ContainerProps) {
   const Tag = as;
-  return <Tag className={cn("mx-auto w-full max-w-5xl px-6", className)}>{children}</Tag>;
+  return <Tag className={cn("mx-auto w-full max-w-[1408px] px-5 sm:px-8 xl:px-16", className)}>{children}</Tag>;
 }

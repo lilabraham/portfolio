@@ -1,0 +1,26 @@
+.sheet {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 1rem;
+  border-block: 1px solid var(--color-border-strong);
+  padding-block: .75rem;
+  font-size: .875rem;
+  color: var(--color-muted);
+}
+.sheet label {
+  display: flex;
+  gap: .6rem;
+  align-items: center;
+  min-height: 44px;
+  font-weight: 600;
+  color: var(--color-pine);
+  cursor: pointer;
+}
+.sheet input { accent-color: var(--color-pine); width: 1.25rem; height: 1.25rem; }
+.sheet svg { width: 100%; margin-top: .5rem; background: var(--color-stage); }
+.surface { transition: opacity var(--motion-layer) var(--ease-settle); }
+.band { transition: transform var(--motion-layer) var(--ease-settle); }
+.sheet:has(input:not(:checked)) .surface { opacity: 0; }
+.sheet:has(input:not(:checked)) .band { transform: translateY(4px); }

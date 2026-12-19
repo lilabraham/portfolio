@@ -1,0 +1,90 @@
+.palette {
+  width: min(34rem, 94vw);
+  max-height: 86dvh;
+  margin-block: min(12dvh, 7rem) auto;
+  padding: 0;
+  border-radius: 6px;
+  box-shadow: 0 12px 48px #18282230;
+  font-size: 1rem;
+}
+.palette[open] { display: flex; flex-direction: column; }
+.palette::backdrop { background: #18282280; }
+
+.search, .results a, .hints {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+}
+.search {
+  padding: .65rem 1.25rem;
+  color: var(--color-pine);
+  border-bottom: 1px solid var(--color-border);
+}
+.search:has(input:focus) { box-shadow: inset 0 -2px var(--color-pine); }
+.search input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  outline: 2px solid transparent;
+  color: var(--color-foreground);
+}
+.search input::placeholder { color: var(--color-muted); }
+.search button {
+  min-height: 44px;
+  min-width: 44px;
+  font-size: .875rem;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.results {
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 0 .75rem .75rem;
+  scroll-padding: 6px;
+}
+.results h2 {
+  margin: 1rem .65rem .4rem;
+  font-size: 1.65rem;
+}
+.results p { padding: 1.5rem .65rem; }
+.results a {
+  min-height: 46px;
+  padding: .5rem .75rem;
+  font-size: .9375rem;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: none;
+}
+.results a > span:last-child { margin-left: auto; color: var(--color-pine); }
+.results small {
+  border-left: 1px solid var(--color-border-strong);
+  padding-left: .75rem;
+  color: var(--color-muted);
+  font-size: .8125rem;
+}
+.results a[data-active="true"] {
+  color: var(--color-pine);
+  background: var(--color-stage);
+  box-shadow: inset 3px 0 var(--color-accent);
+}
+.results a[data-active="true"] > span:last-child { color: var(--color-accent); }
+.results a[data-active="true"]:not([href^="http"], [href^="mailto"]) > span:last-child {
+  font-size: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  flex: none;
+  background: center / contain no-repeat url("/images/ink/star.svg");
+}
+.hints {
+  padding: .75rem 1.4rem;
+  border-top: 1px solid var(--color-border);
+  color: var(--color-muted);
+  background: var(--color-background);
+  font-size: .875rem;
+  gap: 1.5rem;
+}
+@media (max-width: 480px) {
+  .palette { margin-top: 4dvh; max-height: 92dvh; }
+  .search { padding: .5rem .75rem; gap: .5rem; }
+  .search svg, .hints { display: none; }
+}

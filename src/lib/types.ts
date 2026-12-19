@@ -1,4 +1,4 @@
-export type ProjectStatus = 'live' | 'in-dev' | 'repo-only' | 'internal';
+export type ProjectStatus = 'live' | 'completed' | 'in-dev' | 'repo-only' | 'internal';
 
 export interface Project {
   slug: string;
