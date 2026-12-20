@@ -86,22 +86,57 @@ header nav > div > .action { margin-right: 14px; }
   transition: background-color 450ms ease;
 }
 .panorama { display: block; width: 100%; height: clamp(200px,18vw,340px); }
-.horizon button {
+.sky-lantern {
   position: absolute;
-  right: max(20px, (100% - 1280px) / 2);
-  top: 10px;
-  min-height: 44px;
+  right: max(16px, (100% - 1280px) / 2);
+  top: 0;
+  padding-inline: 12px 6px;
   display: flex;
   align-items: center;
   gap: 8px;
-  padding-inline: 14px;
-  background: var(--color-surface);
   color: var(--color-foreground);
-  border: 1px solid var(--color-border-strong);
-  border-radius: 5px;
+  font-weight: 600;
 }
-.horizon button:focus-visible { outline-color: var(--color-accent); }
-.horizon button span { font-size: 1.4rem; }
+.sky-lantern span {
+  position: relative;
+  padding-bottom: 6px;
+  border-radius: 6px;
+  transition: background-color 450ms ease;
+}
+.sky-lantern span::after {
+  content: "";
+  position: absolute;
+  inset: auto -3px 1px;
+  height: 4px;
+  background: #bd4921;
+  clip-path: polygon(0 60%,14% 25%,100% 0,92% 45%,98% 54%,24% 79%,9% 100%);
+}
+.sky-lantern svg { width: 54px; overflow: visible; }
+.lantern-body {
+  transform-origin: 30px 15px;
+  transition: transform 350ms var(--ease-settle);
+}
+.sky-lantern:is(:hover, :focus-visible) .lantern-body { transform: rotate(-9deg); }
+.sky-lantern:active .lantern-body { transform: translateY(3px); }
+.sky-lantern:focus-visible { outline-color: var(--color-accent); outline-offset: -2px; }
+.lantern-paper { fill: #bf4322; transition: fill 350ms, filter 350ms; }
+.lantern-sun, .lantern-moon { transition: opacity 250ms; }
+.lantern-sun, .horizon[data-night=true] .lantern-moon { opacity: 0; }
+.horizon[data-night=true] .lantern-sun { opacity: 1; }
+.horizon[data-night=true] .sky-lantern { color: #fff0c9; outline-color: #ffda94; }
+.horizon[data-night=true] .sky-lantern span { background-color: #192f42; }
+.horizon[data-night=true] .sky-lantern span::after { background: #ffb75a; }
+.horizon[data-night=true] .lantern-paper {
+  fill: #ffdc77;
+  filter: drop-shadow(0 0 9px #ffb02dba);
+}
+@media (max-width: 1100px) {
+  .horizon { padding-top: 32px; }
+  .sky-lantern svg { width: 46px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sky-lantern .lantern-body { transform: none !important; }
+}
 .horizon .far { fill: #c3cba6; }
 .horizon .middle { fill: #91ad88; }
 .panorama :is(.far,.middle) { transition: fill 450ms ease; }

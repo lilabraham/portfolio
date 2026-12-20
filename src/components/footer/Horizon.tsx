@@ -49,9 +49,29 @@ export default function Horizon() {
           <path key={x} fill="#15382f" transform={"translate("+x+" "+(x<275 || x>1130?186:207)+") scale(" + (.55+i*7%10/12) + ")"}
             d="M0-87-16-47-9-50-23-25-14-28-30-3-4-6-4 10H4V-6L30-3 14-28 23-25 9-50 16-47Z"/>)}
       </svg>
-      <button type="button" aria-label="Night landscape" aria-pressed={night}
+      <button type="button" className="sky-lantern"
+        aria-label={night ? "Raise the sun — show daylight" : "Call the moon — show night"}
         onClick={() => { setNight(!night); chime(night ? 660 : 330); }}>
-        <span aria-hidden>{night ? "☀" : "☾"}</span> {night ? "Show daylight" : "Show night"}
+        <span>{night ? "Raise the sun" : "Call the moon"}</span>
+        <svg viewBox="0 0 60 96" aria-hidden="true" fill="none" stroke="#342621" strokeWidth="2">
+          <path d="M30 0V17" stroke="currentColor" />
+          <g className="lantern-body">
+            <path d="M30 67V83" stroke="#b95327" />
+            <path fill="#cd5226" d="M30 77Q23 84 24 92L29 89L34 93L36 92Q36 84 30 77Z" />
+            <path className="lantern-paper" d="M19 18Q4 24 6 44Q6 61 19 67H41Q54 61 54 44Q56 24 41 18Z" />
+            <path d="M20 19Q7 40 20 66M40 19Q53 40 40 66M11 25Q30 28 49 25M8 31Q30 34 52 31M8 54Q30 57 52 54M11 60Q30 63 49 60" strokeWidth="1.2" opacity=".48" />
+            <path fill="#302722" d="M17 14H43V19H17ZM17 66H43V71H17Z" />
+            <path d="M20 16.5H40M20 68.5H40" stroke="#efb669" strokeWidth="1" />
+            <g className="lantern-moon" fill="#fff2c6" stroke="none">
+              <path d="M31 34A10 10 0 1 0 40 47A9 9 0 0 1 31 34Z" />
+              <path d="M37 34L38 37L41 38L38 39L37 42L36 39L33 38L36 37Z" />
+            </g>
+            <g className="lantern-sun" stroke="#9c3118">
+              <circle cx="30" cy="43" r="6" fill="#d34a1e" />
+              <path d="M30 32V35M30 51V54M19 43H22M38 43H41M22 35L24 37M36 49L38 51M22 51L24 49M36 37L38 35" />
+            </g>
+          </g>
+        </svg>
       </button>
     </div>
   );
