@@ -1,0 +1,52 @@
+.eye {
+  position: relative;
+  width: clamp(5.5rem, 12vw, 11.5rem);
+  aspect-ratio: 200 / 90;
+  pointer-events: none;
+  container-type: inline-size;
+}
+.eye svg, .socket, .globe, .iris, .pupil, .socket::after {
+  position: absolute;
+  inset: 0;
+}
+.socket {
+  clip-path: polygon(6% 54%, 14% 42%, 24% 34%, 35% 29%, 45% 28%, 64% 31%, 78% 30%, 89% 26%, 83% 45%, 76% 58%, 67% 70%, 57% 78%, 48% 81%, 39% 80%, 26% 74%, 16% 65%);
+  background: radial-gradient(ellipse at 46% 65%, white 23%, #f9e9cc 50%, #9e765e 74%);
+  perspective: 160cqw;
+  perspective-origin: 48% 54%;
+}
+.globe {
+  transform-style: preserve-3d;
+  transform-origin: 48% 54% -19cqw;
+  transform: rotateY(var(--yaw, 0deg)) rotateX(var(--pitch, 0deg));
+  transition: transform 180ms ease-out;
+}
+.iris {
+  inset: auto;
+  top: 54%;
+  left: 48%;
+  width: 30%;
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  transform-style: preserve-3d;
+  border-radius: 50%;
+  border: 1.4cqw solid #221e18;
+  background:
+    radial-gradient(circle, transparent 42%, #f47b1344 56%, #9b2805 72%),
+    repeating-conic-gradient(#85300833 0deg 2deg, transparent 3deg 7deg),
+    radial-gradient(circle, #f89615 20%, #ffe46a 51%, #ec5612 70%);
+}
+.pupil {
+  inset: 0 5%;
+  transform: translateZ(1.5cqw);
+  background: #171913;
+  clip-path: polygon(50% 0, 58% 22%, 61% 40%, 98% 43%, 98% 57%, 61% 60%, 58% 78%, 50% 100%, 42% 78%, 39% 60%, 2% 57%, 2% 43%, 39% 40%, 42% 22%);
+}
+.socket::after {
+  content: "";
+  background:
+    radial-gradient(ellipse 3% 5% at 40% 39%, #fff 80%, transparent),
+    radial-gradient(circle at 44% 44%, #fff 1%, transparent 1.5%),
+    radial-gradient(ellipse 5% 2% at 52% 71%, #fff8, transparent),
+    linear-gradient(#321408e6 24%, transparent 49%);
+}

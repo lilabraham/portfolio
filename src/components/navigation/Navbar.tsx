@@ -1,5 +1,6 @@
 "use client";
 
+import "./fox-nav.css";
 import TrailNav, { stops } from "./TrailNav";
 import SoundSwitch from "@/features/sound/SoundSwitch";
 import { chime } from "@/features/sound/sound";
@@ -26,12 +27,17 @@ export default function Navbar() {
   const email = <a className="flex min-h-11 items-center" href={"mailto:" + profile.email}>Email ↗</a>;
 
   return (
-    <header className="sticky top-0 z-40 border-b border-border bg-background">
+    <header className="fox-nav sticky top-0 z-40">
       <Container as="nav" className="flex h-16 items-center justify-between text-sm font-medium">
-        <Link href="/" className="flex min-h-11 items-center gap-2 font-bold tracking-tight sm:text-base">
-          <svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden>
-            <path d="M4 14C8 2 19 1 24 6S36 13 32 24 12 36 5 29 2 20 4 14Z"/>
-            <path d="M8 26Q12 19 18 18c6-1 3-7-1-4-4 3-2 9 3 9s8-6 6-13Q23 12 19 10C12 9 8 17 12 22" stroke="var(--color-accent)" strokeWidth="2.2" strokeLinecap="round" />
+        <Link href="/" className="signature flex min-h-11 items-center gap-2 font-bold tracking-tight sm:text-base">
+          <svg width="44" height="44" viewBox="-24 -24 48 48" aria-hidden>
+            {Array.from({ length: 9 }, (_, i) => (
+              <path key={i} transform={"rotate(" + i * 40 + ")"}
+                fill={i % 3 === 0 ? "#ac3e1b" : "#df732c"}
+                d="M-4 -7Q-10 -15 3 -23Q-2 -17 1 -13Q4 -8 -4 -7Z" />
+            ))}
+            <path fill="currentColor" d="M-8 -8L-3 -5Q0 -6 3 -5L8 -8L6 1L0 8L-6 1Z" />
+            <path fill="#ffbb62" d="M-5 -2L-1 0L-2 1ZM5 -2L1 0L2 1Z" />
           </svg>
           {profile.name}
         </Link>
@@ -46,8 +52,8 @@ export default function Navbar() {
           </button>
           {email}
         </div>
-        <button className="action px-3 lg:hidden" aria-expanded={expanded} aria-controls="navigation"
-          onClick={event => { event.currentTarget.focus(); chime(392); menu.current?.showModal(); setExpanded(true); }}>Menu</button>
+        <button className="menu-trigger action px-3 lg:hidden" aria-expanded={expanded} aria-controls="navigation"
+          onClick={event => { event.currentTarget.focus(); chime(392); menu.current?.showModal(); setExpanded(true); }}><span aria-hidden />Menu</button>
         <dialog onKeyDown={trapTab} ref={menu} id="navigation" aria-label="Navigation" onClose={() => setExpanded(false)}>
           <button className="action mb-2 w-full" aria-haspopup="dialog"
             onClick={() => { menu.current?.close(); open(); }}>Search the portfolio</button>

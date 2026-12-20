@@ -101,3 +101,33 @@ header a[aria-current] { text-decoration-thickness: 2px; }
 .out:is(:hover,:focus-visible), footer a:active { color: var(--color-accent); }
 .opening:has(.playing) { align-items: start; }
 .plate > picture[hidden] { display: none; }
+
+/* Keep the ink in the margins as the page scrolls. */
+body { isolation: isolate; }
+body::before, body::after {
+  content: "";
+  position: fixed;
+  pointer-events: none;
+  z-index: -1;
+  background: center / contain no-repeat;
+}
+body::before {
+  top: 5rem;
+  right: -3vw;
+  width: clamp(12rem, 27vw, 32rem);
+  aspect-ratio: 420 / 300;
+  background-image: url("/images/ink/ember-clouds.svg");
+  opacity: .19;
+}
+body::after {
+  bottom: -4vh;
+  left: -3vw;
+  width: clamp(10rem, 22vw, 28rem);
+  aspect-ratio: 360 / 500;
+  background-image: url("/images/ink/tail-wind.svg");
+  opacity: .12;
+}
+@media (max-width: 768px) {
+  body::before { right: -3rem; opacity: .14; }
+  body::after { left: -2rem; opacity: .09; }
+}

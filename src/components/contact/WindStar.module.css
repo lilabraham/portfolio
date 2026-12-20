@@ -1,0 +1,52 @@
+.figure {
+  width: min(100%, 24rem);
+  justify-self: center;
+}
+.stage {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  perspective: 850px;
+  background: radial-gradient(ellipse closest-side, #62dff777, #90dee933 70%, transparent);
+}
+.tilt, .rotor, .rotor svg, .tilt i, .core {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.tilt, .rotor { transform-style: preserve-3d; }
+.tilt {
+  inset: 6%;
+  transform: rotateX(39deg) rotateY(-15deg);
+  animation: bank 9s ease-in-out infinite paused;
+}
+.rotor { animation: turn 2s linear infinite paused; }
+.tilt i {
+  inset: 21%;
+  border: 2px solid #38b8dd;
+  border-left: 6px solid white;
+  border-radius: 50%;
+  box-shadow: 0 0 7px #159cca, inset 0 0 8px #43dfff;
+}
+.core {
+  inset: 37%;
+  border-radius: 50%;
+  box-shadow: 0 0 4px 3px white, 0 0 22px 6px #18d9ff;
+  background: radial-gradient(circle at 41% 37%, white 7%, #d3ffff 25%, #54eeff 43%, #0878b8 66%, #62fbff 72%);
+  animation: turn 3s linear infinite reverse paused;
+}
+.core::before, .core::after {
+  content: "";
+  position: absolute;
+  inset: 5% 15%;
+  border-radius: 50%;
+  border: 2px solid #fff9;
+  border-top: 5px solid white;
+  transform: rotate(49deg);
+}
+.core::after { transform: rotate(-34deg); inset: 8% 23%; }
+.stage[data-running] :is(.tilt, .rotor, .core) { animation-play-state: running; }
+@keyframes turn { to { transform: rotateZ(360deg); } }
+@keyframes bank {
+  50% { transform: rotateX(-23deg) rotateY(31deg); }
+}

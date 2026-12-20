@@ -2,7 +2,7 @@ export const experience = [
   {
     role: "Software Engineer Intern",
     org: "Abhati Group · Onsite · Contract",
-    period: "June 2026 – December 2026",
+    period: "Jun 2026 – Dec 2026",
     description:
       "I maintained Abhati Group’s web-based ERP system, fixing bugs in PHP and working with its MySQL database through SQLyog. I mapped ERP workflows in flowcharts, created an ISO 27001 flowchart, and wrote a user guide.",
   },
