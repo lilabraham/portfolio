@@ -2,7 +2,58 @@
   background: var(--color-background);
   border-bottom: 1px solid #9d64382b;
 }
-.fox-nav .signature { gap: 10px; }
+.fox-nav .signature {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 9px;
+  min-height: 44px;
+  font: 400 clamp(2rem, 4vw, 2.5rem)/1 var(--font-instrument), Georgia, serif;
+  white-space: nowrap;
+}
+.signature svg { width: 44px; flex: none; }
+.fox-tails { transform-box: fill-box; transform-origin: center; }
+.signature span { position: relative; padding-bottom: 6px; }
+.signature span::after {
+  content: "";
+  position: absolute;
+  inset: auto -8px -4px -3px;
+  height: 6px;
+  background: #bd5123;
+  clip-path: polygon(0 80%, 14% 30%, 47% 15%, 100% 57%, 67% 54%, 87% 90%, 45% 53%, 8% 77%, 12% 57%);
+}
+.fox-nav .signature:hover, .fox-nav .letter:hover { text-decoration: none; }
+.nav-actions, .nav-search, .fox-nav .letter {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.nav-actions { justify-self: end; }
+.nav-actions .sound-switch span { display: none; }
+.nav-actions button { min-height: 44px; min-width: 44px; }
+.nav-actions button:hover { background: #e6dcc1; border-radius: 4px; }
+.nav-actions .sound-switch[aria-pressed=true] svg { fill: #f0ad57; }
+.nav-search { font-weight: 600; }
+.fox-nav .letter {
+  position: relative;
+  isolation: isolate;
+  color: #fff3d3;
+  min-height: 44px;
+  padding: 0 16px;
+  font-weight: 700;
+}
+.letter::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(90deg, #95381d 5px, #efb35e 5px 8px, #204b3b 8px);
+  clip-path: polygon(0 2%, 100% 0, 96% 48%, 100% 100%, 0 97%);
+}
+.letter:is(:hover,:focus-visible)::before { background: #96371c; }
+.letter span { color: #ffcd79; }
+#navigation .letter { margin-block: 8px; }
 .ridge-lines { display: none; }
 .fox-nav .trail-sheet { translate: -50% 0; }
 .fox-nav .landmark { flex: none; margin: 0; }
@@ -36,23 +87,24 @@
 #navigation .village { margin: 0 -20px 14px; }
 #navigation a { gap: 12px; }
 #navigation a .landmark { width: 34px; }
-.fox-nav .nav-tools > .action, .fox-nav .menu-trigger {
+.fox-nav .menu-trigger {
   border: 0;
   padding-inline: 6px;
 }
-.fox-nav kbd { border-bottom: 1px solid #ac977c; }
 .fox-nav .menu-trigger .landmark { width: 34px; }
-@media (max-width: 370px) {
-  .fox-nav .signature { font-size: 12px; gap: 4px; }
-  .signature svg { width: 34px; }
-}
 @media (scripting: none) {
-  .trail .landmark { display: none; }
+  .trail .landmark, .nav-actions { display: none; }
   html { scroll-padding-top: 112px; }
 }
 @media (min-width: 64rem) and (scripting: enabled) {
-  .fox-nav nav { height: 78px; }
-  .fox-nav .nav-tools { flex: 1; }
+  .fox-nav nav {
+    height: 78px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+  }
+  .signature svg { width: 54px; }
+  .nav-search { padding-inline: 6px; }
+  .nav-actions .letter { margin-left: 8px; }
   .fox-nav .trail {
     width: clamp(444px, 38vw, 540px);
     margin: 0 auto;
@@ -89,12 +141,15 @@
     clip-path: polygon(0 78%, 24% 27%, 70% 25%, 100% 0, 87% 48%, 95% 47%, 62% 78%, 21% 67%);
   }
 }
-@media (min-width: 64rem) and (max-width: 70rem) {
-  .fox-nav kbd { display: none; }
-  .fox-nav .nav-tools > .action { margin-right: 0; }
+@media (min-width: 64rem) and (max-width: 74rem) {
+  .nav-search span { display: none; }
   .fox-nav .trail-stop .landmark { width: 36px; }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .fox-tails, .letter svg, .nav-search svg { transition: transform .36s var(--ease-settle); }
+  .signature:is(:hover,:focus-visible) .fox-tails { transform: rotate(40deg); }
+  .letter:is(:hover,:focus-visible) svg { transform: rotate(-10deg) translateY(-2px); }
+  .nav-search:is(:hover,:focus-visible) svg { transform: rotate(-12deg); }
   .landmark, .village-sun { transition: transform .24s var(--ease-settle), opacity .24s; }
   :is(.trail-stop, .menu-trigger):is(:hover, :focus-within) .landmark { transform: translateY(-3px); }
   .village > span { animation: rise-village .24s var(--ease-settle) backwards; }
