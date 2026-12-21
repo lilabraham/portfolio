@@ -5,6 +5,7 @@ import TrailNav, { stops } from "./TrailNav";
 import SoundSwitch from "@/features/sound/SoundSwitch";
 import { chime } from "@/features/sound/sound";
 import { trapTab } from "./dialog";
+import { Landmark, Village } from "./Village";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useRef, useState } from "react";
@@ -21,7 +22,7 @@ export default function Navbar() {
   const links = NAV_LINKS.map(({ href, label }) => (
     <Link key={href} className="flex min-h-11 items-center underline-offset-8" href={href}
       aria-current={path === href ? "page" : undefined} onClick={() => menu.current?.close()}>
-      {label}
+      <Landmark href={href} />{label}
     </Link>
   ));
   const email = <a className="flex min-h-11 items-center" href={"mailto:" + profile.email}>Email ↗</a>;
@@ -41,7 +42,7 @@ export default function Navbar() {
           </svg>
           {profile.name}
         </Link>
-        <div className="hidden items-center gap-2 lg:flex">
+        <div className="nav-tools hidden items-center gap-2 lg:flex">
           <TrailNav key={path} path={path} />
           <SoundSwitch />
           <button className="action gap-2 px-3" aria-label="Search the portfolio" aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" onClick={event => { event.currentTarget.focus(); chime(494); open(); }}>
@@ -53,8 +54,9 @@ export default function Navbar() {
           {email}
         </div>
         <button className="menu-trigger action px-3 lg:hidden" aria-expanded={expanded} aria-controls="navigation"
-          onClick={event => { event.currentTarget.focus(); chime(392); menu.current?.showModal(); setExpanded(true); }}><span aria-hidden />Menu</button>
+          onClick={event => { event.currentTarget.focus(); chime(392); menu.current?.showModal(); setExpanded(true); }}><Landmark href="/" />Menu</button>
         <dialog onKeyDown={trapTab} ref={menu} id="navigation" aria-label="Navigation" onClose={() => setExpanded(false)}>
+          <Village current={path} />
           <button className="action mb-2 w-full" aria-haspopup="dialog"
             onClick={() => { menu.current?.close(); open(); }}>Search the portfolio</button>
           {links}
